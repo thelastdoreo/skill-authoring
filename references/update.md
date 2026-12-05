@@ -48,7 +48,7 @@ Record what the skill does, not what it should do. A structural difference from 
 
 ---
 
-## Stage 3: Scope the change and propose it
+## Stage 3: Scope the change and propose it  (--yolo: emit, do not stop)
 
 1. **Place** the change: which file, and which section of it. Add a reference file only where the skill already uses them, or where the change does not fit the file that would otherwise hold it (principle #11).
 2. **Trace** what else must change for the change to hold together — a new flag appears wherever the skill already lists flags and in its stage headings; a new stage appears wherever the skill already maps stages; a new emit field appears in the template; a changed halt appears in every stage that references it.
@@ -75,7 +75,7 @@ Record what the skill does, not what it should do. A structural difference from 
 Confirm, or name what is wrong.
 ```
 
-**Stop**: do not edit before an explicit affirmative.
+**Stop**: do not edit before an explicit affirmative. Under `--yolo`, emit the block and continue to Stage 4.
 
 List under `Edits` only what the request touches. Put everything else under `Noticed` and do not act on it.
 

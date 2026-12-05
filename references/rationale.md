@@ -63,3 +63,7 @@ The earlier principle #5, "Add a flag for a lighter run", was read as an instruc
 ## Why --quick was removed
 
 It skipped the structural review, which is the stage that finds unnumbered actions and described-rather-than-written halts. Skipping it produced an audit that read prose and missed defects, under a name that claimed both.
+
+## Why --yolo defers rather than skips, and stays out of Audit
+
+Some updates are scoped so narrowly that reviewing the proposal adds nothing. --yolo still emits the gate block, so the proposal is in the transcript and the review happens on the next reply; it matches --yolo in the Sample Scout user-docs skill. Target confirmation and the halts keep stopping: editing the wrong skill or overwriting one is not undone by a later review. Audit is excluded because its purpose is the findings; applying them is secondary, and the gate is where the user sees the quoted fragments before a constraint is cut.

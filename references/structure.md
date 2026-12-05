@@ -35,7 +35,7 @@ Workflow skills that never stop and never refuse do not need to be skills — th
 
 ---
 
-## Stage 2: Review gate — Shape
+## Stage 2: Review gate — Shape  (--yolo: emit, do not stop)
 
 **Emit** (required — principle #3):
 
@@ -61,9 +61,9 @@ Workflow skills that never stop and never refuse do not need to be skills — th
 Confirm the shape, or name what is wrong with it.
 ```
 
-**Stop**: advance only on the user's explicit affirmative.
+**Stop**: advance only on the user's explicit affirmative. Under `--yolo`, emit the block and continue to Stage 3.
 
-**Halt** if you are about to write a file without a reply in hand:
+**Halt** if you are about to write a file without a reply in hand, unless `--yolo` was given:
 
 ```
 Skill authoring halted at Stage 2: shape not confirmed.

@@ -1,7 +1,7 @@
 ---
 name: skill-authoring
 description: Update an existing Claude Code skill, write a new one, or audit one against a fixed structural and prose standard. Use when the user says "update the X skill", "add X to the Y skill", "change how the X skill works", "write a skill", "create a skill for X", "make a skill", "turn this into a skill", "audit this skill", "review this skill", or is editing a SKILL.md.
-argument-hint: "[<skill name or path>] [--update] [--new] [--audit]"
+argument-hint: "[<skill name or path>] [--update] [--new] [--audit] [--yolo]"
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash(ls:*), Bash(wc:*)
 ---
 
@@ -57,11 +57,12 @@ Cite by number from the reference files.
 - **`--update`** — change an existing skill. Routes to `references/update.md` and skips the Stage 1 mode confirmation.
 - **`--new`** — build from scratch. Routes to `references/structure.md`. Use it to force a new skill when the target matches an existing one.
 - **`--audit`** — review an existing skill. Routes to `references/audit.md`.
+- **`--yolo`** — emit each review gate's block and continue without waiting. Review is deferred to the reply after the change is applied, not skipped. Works with `--new` and `--update`; does nothing with `--audit`. Does not change the Stage 1 target confirmation or any halt.
 
 ## Operational Rules
 
 - Read the target skill in full before proposing any change to it.
-- Propose the revision before applying it. Skills encode a workflow the user owns; a silent rewrite loses their intent.
+- Propose the revision before applying it. Skills encode a workflow the user owns; a silent rewrite loses their intent. Under `--yolo`, emit the proposal and apply it in the same turn.
 - Keep `SKILL.md` under ~120 lines. Past that, split to references.
 - Never delete a constraint while cutting prose. Rewrite a sentence as an action when it implies a limit no other rule states; extract the rule when a sentence states one inside its justification.
 - A skill that needs no references is fine. Do not split a 60-line skill into a router and one file.
